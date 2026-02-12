@@ -1,19 +1,89 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+<!--    배포할 때 배포에 포함될 사항 -->
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.my</groupId>
   <artifactId>spring-project</artifactId>
-  <packaging>war</packaging>
+  <packaging>war</packaging> <!-- 배포 파일 버전은 war 과 jar 파일 존재 -->
   <version>1.0-SNAPSHOT</version>
   <name>spring-project Maven Webapp</name>
   <url>http://maven.apache.org</url>
+    <!-- 모듈 세팅할 때 자바 21 버전과 스프링 버전 6.1.3 기준으로 한국어 깨지지 않게 설정 -->
+    <properties>
+        <spring.version>6.1.3</spring.version>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+    <!-- 회사에 들어가면 만들어져 있고, 읽을 수 있는 눈이 필요 -->
   <dependencies>
     <dependency>
       <groupId>junit</groupId>
       <artifactId>junit</artifactId>
-      <version>3.8.1</version>
+      <version>4.13.2</version>
       <scope>test</scope>
     </dependency>
+      <!-- Source: https://mvnrepository.com/artifact/org.springframework/spring
+      <dependency>
+          <groupId>org.springframework</groupId>
+          <artifactId>spring</artifactId>
+          <version>2.5.6.SEC01</version>
+          <scope>compile</scope>
+      </dependency> -->
+      <!--
+      Spring Context
+      Source: https://mvnrepository.com/artifact/org.springframework/spring-context
+      -->
+      <dependency>
+          <groupId>org.springframework</groupId>
+          <artifactId>spring-context</artifactId>
+          <version>${spring.version}</version>
+      </dependency>
+      <!--
+      Spring Web MVC
+      Source: https://mvnrepository.com/artifact/org.springframework/spring-webmvc
+      -->
+      <dependency>
+          <groupId>org.springframework</groupId>
+          <artifactId>spring-webmvc</artifactId>
+          <version>${spring.version}</version>
+      </dependency>
+      <!--
+      Jakarta Servlet JSP
+      Source: https://mvnrepository.com/artifact/javax.servlet.jsp/jsp-api -->
+      <dependency>
+          <groupId>jakarta.servlet.jsp</groupId>
+          <artifactId>jakarta.servlet.jsp-api</artifactId>
+          <version>3.1.1</version>
+          <scope>provided</scope>
+      </dependency>
+      <!--
+      Jakarta Servlet API (java 17+ 필수)
+      Java + 17 버전의 경우 6.0 이상
+      Source: https://mvnrepository.com/artifact/javax.servlet/jstl -->
+      <dependency>
+          <groupId>jakarta.servlet</groupId>
+          <artifactId>jakarta.servlet-api</artifactId>
+          <version>6.0.0</version>
+          <scope>provided</scope>
+      </dependency>
+      <!--
+      Jakarta JSTL
+      Source: https://mvnrepository.com/artifact/javax.servlet/javax.servlet-api
+      -->
+      <dependency>
+          <groupId>jakarta.servlet.jsp.jstl</groupId>
+          <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
+          <version>3.0.0</version>
+      </dependency>
+      <!--
+      JSTL Implementation
+      -->
+      <dependency>
+          <groupId>org.glassfish.web</groupId>
+          <artifactId>jakarta.servlet.jsp.jstl</artifactId>
+          <version>3.0.1</version>
+      </dependency>
   </dependencies>
   <build>
     <finalName>spring-project</finalName>
